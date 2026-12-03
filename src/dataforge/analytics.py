@@ -1,6 +1,7 @@
 import math
 
 
+
 def calculate_grouped_statistics(records, group_column, numeric_column):
     """Calculate numerical statistics for each category in a dataset."""
     if not records:
@@ -19,15 +20,20 @@ def calculate_grouped_statistics(records, group_column, numeric_column):
         group_value = record.get(group_column)
         numeric_value = record.get(numeric_column)
 
-        # Ignore records with missing category or numeric values.
         if group_value is None or str(group_value).strip() == "":
             continue
 
-        if (
-            numeric_value is None
-            or isinstance(numeric_value, bool)
-            or not isinstance(numeric_value, (int, float))
-        ):
+        if numeric_value is None or isinstance(numeric_value, bool):
+            continue
+
+        try:
+            numeric_value = float(numeric_value)
+        except (ValueError, TypeError):
+            continue
+
+        import math
+
+        if not math.isfinite(numeric_value):
             continue
 
         groups.setdefault(group_value, []).append(numeric_value)
@@ -62,15 +68,18 @@ def calculate_time_trend(records, date_column, numeric_column):
         date_value = record.get(date_column)
         numeric_value = record.get(numeric_column)
 
-        # Ignore records with missing date or numeric values.
         if date_value is None or str(date_value).strip() == "":
             continue
 
-        if (
-            numeric_value is None
-            or isinstance(numeric_value, bool)
-            or not isinstance(numeric_value, (int, float))
-        ):
+        if numeric_value is None or isinstance(numeric_value, bool):
+            continue
+
+        try:
+            numeric_value = float(numeric_value)
+        except (ValueError, TypeError):
+            continue
+
+        if not math.isfinite(numeric_value):
             continue
 
         trends.setdefault(date_value, []).append(numeric_value)
@@ -87,6 +96,7 @@ def calculate_time_trend(records, date_column, numeric_column):
     return sorted(results, key=lambda result: str(result["date"]))
 
 
+
 def detect_outliers(records, numeric_column):
     """Identify numerical outliers using the IQR method."""
     if not records:
@@ -95,12 +105,23 @@ def detect_outliers(records, numeric_column):
     if numeric_column not in records[0]:
         raise ValueError(f"Missing required column: {numeric_column}")
 
-    values = [
-        record[numeric_column]
-        for record in records
-        if isinstance(record.get(numeric_column), (int, float))
-        and not isinstance(record.get(numeric_column), bool)
-    ]
+    values = []
+
+    for record in records:
+        value = record.get(numeric_column)
+
+        if value is None or isinstance(value, bool):
+            continue
+
+        try:
+            numeric_value = float(value)
+        except (ValueError, TypeError):
+            continue
+
+        if not math.isfinite(numeric_value):
+            continue
+
+        values.append(numeric_value)
 
     if len(values) < 4:
         return []
@@ -125,16 +146,27 @@ def detect_outliers(records, numeric_column):
     lower_bound = q1 - 1.5 * iqr
     upper_bound = q3 + 1.5 * iqr
 
-    return [
-        record
-        for record in records
-        if isinstance(record.get(numeric_column), (int, float))
-        and not isinstance(record.get(numeric_column), bool)
-        and (
-            record[numeric_column] < lower_bound
-            or record[numeric_column] > upper_bound
-        )
-    ]
+    outliers = []
+
+    for record in records:
+        value = record.get(numeric_column)
+
+        if value is None or isinstance(value, bool):
+            continue
+
+        try:
+            numeric_value = float(value)
+        except (ValueError, TypeError):
+            continue
+
+        if not math.isfinite(numeric_value):
+            continue
+
+        if numeric_value < lower_bound or numeric_value > upper_bound:
+            outliers.append(record)
+
+    return outliers
+
 
 
 def calculate_correlation(records, first_column, second_column):
@@ -156,14 +188,23 @@ def calculate_correlation(records, first_column, second_column):
         y = record.get(second_column)
 
         if (
-            isinstance(x, (int, float))
-            and not isinstance(x, bool)
-            and isinstance(y, (int, float))
-            and not isinstance(y, bool)
-            and math.isfinite(x)
-            and math.isfinite(y)
+            x is None
+            or y is None
+            or isinstance(x, bool)
+            or isinstance(y, bool)
         ):
-            pairs.append((x, y))
+            continue
+
+        try:
+            x = float(x)
+            y = float(y)
+        except (ValueError, TypeError):
+            continue
+
+        if not math.isfinite(x) or not math.isfinite(y):
+            continue
+
+        pairs.append((x, y))
 
     if len(pairs) < 2:
         return None
@@ -188,7 +229,6 @@ def calculate_correlation(records, first_column, second_column):
         return None
 
     return numerator / denominator
-
 
 
 def analyze_dataset(

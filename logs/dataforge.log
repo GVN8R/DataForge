@@ -1,2 +1,278 @@
 2026-12-03 00:51:05,973 | INFO | dataforge | Executing command: version
 2026-12-03 00:55:23,673 | INFO | dataforge | Executing command: version
+2026-12-03 01:09:02,898 | INFO | dataforge | Executing command: import
+2026-12-03 01:09:02,899 | ERROR | dataforge | Command failed: import
+Traceback (most recent call last):
+  File "/workspaces/DataForge/src/dataforge/cli.py", line 115, in main
+    records = read_csv(args.file)
+  File "/workspaces/DataForge/src/dataforge/ingestion.py", line 10, in read_csv
+    raise FileNotFoundError(f"File not found: {file_path}")
+FileNotFoundError: File not found: data/sample_weather.csv
+2026-12-03 01:09:03,703 | INFO | dataforge | Executing command: list
+2026-12-03 01:09:03,704 | ERROR | dataforge | Command failed: list
+Traceback (most recent call last):
+  File "/workspaces/DataForge/src/dataforge/cli.py", line 132, in main
+    datasets = list_datasets(args.database)
+  File "/workspaces/DataForge/src/dataforge/database.py", line 165, in list_datasets
+    rows = connection.execute(
+           ~~~~~~~~~~~~~~~~~~^
+        """
+        ^^^
+    ...<3 lines>...
+        """
+        ^^^
+    ).fetchall()
+    ^
+sqlite3.OperationalError: no such table: datasets
+2026-12-03 01:09:04,363 | INFO | dataforge | Executing command: show
+2026-12-03 01:09:04,364 | ERROR | dataforge | Command failed: show
+Traceback (most recent call last):
+  File "/workspaces/DataForge/src/dataforge/cli.py", line 147, in main
+    dataset = get_dataset(
+        args.database,
+        args.dataset_id
+    )
+  File "/workspaces/DataForge/src/dataforge/database.py", line 191, in get_dataset
+    row = connection.execute(
+          ~~~~~~~~~~~~~~~~~~^
+        """
+        ^^^
+    ...<4 lines>...
+        (dataset_id,)
+        ^^^^^^^^^^^^^
+    ).fetchone()
+    ^
+sqlite3.OperationalError: no such table: datasets
+2026-12-03 01:09:05,296 | INFO | dataforge | Executing command: analyze
+2026-12-03 01:09:05,296 | ERROR | dataforge | Command failed: analyze
+Traceback (most recent call last):
+  File "/workspaces/DataForge/src/dataforge/cli.py", line 174, in main
+    records = get_dataset_records(
+        args.database,
+        args.dataset_id
+    )
+  File "/workspaces/DataForge/src/dataforge/database.py", line 126, in get_dataset_records
+    rows = connection.execute(
+           ~~~~~~~~~~~~~~~~~~^
+        """
+        ^^^
+    ...<5 lines>...
+        (dataset_id,)
+        ^^^^^^^^^^^^^
+    ).fetchall()
+    ^
+sqlite3.OperationalError: no such table: records
+2026-12-03 01:09:06,223 | INFO | dataforge | Executing command: report
+2026-12-03 01:09:06,225 | ERROR | dataforge | Command failed: report
+Traceback (most recent call last):
+  File "/workspaces/DataForge/src/dataforge/cli.py", line 199, in main
+    records = get_dataset_records(
+        args.database,
+        args.dataset_id
+    )
+  File "/workspaces/DataForge/src/dataforge/database.py", line 126, in get_dataset_records
+    rows = connection.execute(
+           ~~~~~~~~~~~~~~~~~~^
+        """
+        ^^^
+    ...<5 lines>...
+        (dataset_id,)
+        ^^^^^^^^^^^^^
+    ).fetchall()
+    ^
+sqlite3.OperationalError: no such table: records
+2026-12-03 01:09:06,877 | INFO | dataforge | Executing command: html-report
+2026-12-03 01:09:06,877 | ERROR | dataforge | Command failed: html-report
+Traceback (most recent call last):
+  File "/workspaces/DataForge/src/dataforge/cli.py", line 199, in main
+    records = get_dataset_records(
+        args.database,
+        args.dataset_id
+    )
+  File "/workspaces/DataForge/src/dataforge/database.py", line 126, in get_dataset_records
+    rows = connection.execute(
+           ~~~~~~~~~~~~~~~~~~^
+        """
+        ^^^
+    ...<5 lines>...
+        (dataset_id,)
+        ^^^^^^^^^^^^^
+    ).fetchall()
+    ^
+sqlite3.OperationalError: no such table: records
+2026-12-03 01:09:20,146 | INFO | dataforge | Executing command: import
+2026-12-03 01:09:20,146 | ERROR | dataforge | Command failed: import
+Traceback (most recent call last):
+  File "/workspaces/DataForge/src/dataforge/cli.py", line 115, in main
+    records = read_csv(args.file)
+  File "/workspaces/DataForge/src/dataforge/ingestion.py", line 10, in read_csv
+    raise FileNotFoundError(f"File not found: {file_path}")
+FileNotFoundError: File not found: data/sample_weather.csv
+2026-12-03 01:09:54,164 | INFO | dataforge | Executing command: import
+2026-12-03 01:09:54,165 | ERROR | dataforge | Command failed: import
+Traceback (most recent call last):
+  File "/workspaces/DataForge/src/dataforge/cli.py", line 115, in main
+    records = read_csv(args.file)
+  File "/workspaces/DataForge/src/dataforge/ingestion.py", line 10, in read_csv
+    raise FileNotFoundError(f"File not found: {file_path}")
+FileNotFoundError: File not found: data/sample.csv
+2026-12-03 01:13:01,695 | INFO | dataforge | Executing command: import
+2026-12-03 01:13:01,737 | INFO | dataforge | Imported dataset 1 with 0 records
+2026-12-03 01:13:13,217 | INFO | dataforge | Executing command: list
+2026-12-03 01:13:13,218 | INFO | dataforge | Listed 1 datasets
+2026-12-03 01:13:20,926 | INFO | dataforge | Executing command: show
+2026-12-03 01:13:20,928 | INFO | dataforge | Displayed dataset 1
+2026-12-03 01:13:39,647 | INFO | dataforge | Executing command: analyze
+2026-12-03 01:13:39,648 | ERROR | dataforge | Command failed: analyze
+Traceback (most recent call last):
+  File "/workspaces/DataForge/src/dataforge/cli.py", line 180, in main
+    raise ValueError(
+        f"Dataset {args.dataset_id} is empty or not found."
+    )
+ValueError: Dataset 1 is empty or not found.
+2026-12-03 01:15:27,648 | INFO | dataforge | Executing command: import
+2026-12-03 01:15:27,648 | ERROR | dataforge | Command failed: import
+Traceback (most recent call last):
+  File "/workspaces/DataForge/src/dataforge/cli.py", line 115, in main
+    records = read_csv(args.file)
+  File "/workspaces/DataForge/src/dataforge/ingestion.py", line 17, in read_csv
+    raise ValueError("CSV file is empty or missing headers.")
+ValueError: CSV file is empty or missing headers.
+2026-12-03 01:15:36,946 | INFO | dataforge | Executing command: import
+2026-12-03 01:15:36,956 | INFO | dataforge | Imported dataset 2 with 20 records
+2026-12-03 01:15:44,923 | INFO | dataforge | Executing command: list
+2026-12-03 01:15:44,924 | INFO | dataforge | Listed 2 datasets
+2026-12-03 01:15:53,641 | INFO | dataforge | Executing command: show
+2026-12-03 01:15:53,646 | INFO | dataforge | Displayed dataset 2
+2026-12-03 01:16:23,597 | INFO | dataforge | Executing command: analyze
+2026-12-03 01:16:23,598 | INFO | dataforge | Analyzed dataset 2
+2026-12-03 01:16:52,696 | INFO | dataforge | Executing command: report
+2026-12-03 01:16:52,698 | INFO | dataforge | Generated report for dataset 2
+2026-12-03 01:17:20,268 | INFO | dataforge | Executing command: html-report
+2026-12-03 01:17:20,269 | INFO | dataforge | Generated html-report for dataset 2
+2026-12-03 01:20:55,136 | INFO | dataforge | Executing command: import
+2026-12-03 01:20:55,136 | ERROR | dataforge | Command failed: import
+Traceback (most recent call last):
+  File "/workspaces/DataForge/src/dataforge/cli.py", line 115, in main
+    records = read_csv(args.file)
+  File "/workspaces/DataForge/src/dataforge/ingestion.py", line 10, in read_csv
+    raise FileNotFoundError(f"File not found: {file_path}")
+FileNotFoundError: File not found: data/sample_weather.csv
+2026-12-03 01:20:55,886 | INFO | dataforge | Executing command: list
+2026-12-03 01:20:55,886 | ERROR | dataforge | Command failed: list
+Traceback (most recent call last):
+  File "/workspaces/DataForge/src/dataforge/cli.py", line 132, in main
+    datasets = list_datasets(args.database)
+  File "/workspaces/DataForge/src/dataforge/database.py", line 165, in list_datasets
+    rows = connection.execute(
+           ~~~~~~~~~~~~~~~~~~^
+        """
+        ^^^
+    ...<3 lines>...
+        """
+        ^^^
+    ).fetchall()
+    ^
+sqlite3.OperationalError: no such table: datasets
+2026-12-03 01:20:56,696 | INFO | dataforge | Executing command: show
+2026-12-03 01:20:56,697 | ERROR | dataforge | Command failed: show
+Traceback (most recent call last):
+  File "/workspaces/DataForge/src/dataforge/cli.py", line 147, in main
+    dataset = get_dataset(
+        args.database,
+        args.dataset_id
+    )
+  File "/workspaces/DataForge/src/dataforge/database.py", line 191, in get_dataset
+    row = connection.execute(
+          ~~~~~~~~~~~~~~~~~~^
+        """
+        ^^^
+    ...<4 lines>...
+        (dataset_id,)
+        ^^^^^^^^^^^^^
+    ).fetchone()
+    ^
+sqlite3.OperationalError: no such table: datasets
+2026-12-03 01:20:57,321 | INFO | dataforge | Executing command: analyze
+2026-12-03 01:20:57,322 | ERROR | dataforge | Command failed: analyze
+Traceback (most recent call last):
+  File "/workspaces/DataForge/src/dataforge/cli.py", line 174, in main
+    records = get_dataset_records(
+        args.database,
+        args.dataset_id
+    )
+  File "/workspaces/DataForge/src/dataforge/database.py", line 126, in get_dataset_records
+    rows = connection.execute(
+           ~~~~~~~~~~~~~~~~~~^
+        """
+        ^^^
+    ...<5 lines>...
+        (dataset_id,)
+        ^^^^^^^^^^^^^
+    ).fetchall()
+    ^
+sqlite3.OperationalError: no such table: records
+2026-12-03 01:20:57,992 | INFO | dataforge | Executing command: report
+2026-12-03 01:20:57,993 | ERROR | dataforge | Command failed: report
+Traceback (most recent call last):
+  File "/workspaces/DataForge/src/dataforge/cli.py", line 199, in main
+    records = get_dataset_records(
+        args.database,
+        args.dataset_id
+    )
+  File "/workspaces/DataForge/src/dataforge/database.py", line 126, in get_dataset_records
+    rows = connection.execute(
+           ~~~~~~~~~~~~~~~~~~^
+        """
+        ^^^
+    ...<5 lines>...
+        (dataset_id,)
+        ^^^^^^^^^^^^^
+    ).fetchall()
+    ^
+sqlite3.OperationalError: no such table: records
+2026-12-03 01:20:58,881 | INFO | dataforge | Executing command: html-report
+2026-12-03 01:20:58,882 | ERROR | dataforge | Command failed: html-report
+Traceback (most recent call last):
+  File "/workspaces/DataForge/src/dataforge/cli.py", line 199, in main
+    records = get_dataset_records(
+        args.database,
+        args.dataset_id
+    )
+  File "/workspaces/DataForge/src/dataforge/database.py", line 126, in get_dataset_records
+    rows = connection.execute(
+           ~~~~~~~~~~~~~~~~~~^
+        """
+        ^^^
+    ...<5 lines>...
+        (dataset_id,)
+        ^^^^^^^^^^^^^
+    ).fetchall()
+    ^
+sqlite3.OperationalError: no such table: records
+2026-12-03 01:21:19,176 | INFO | dataforge | Executing command: import
+2026-12-03 01:21:19,176 | ERROR | dataforge | Command failed: import
+Traceback (most recent call last):
+  File "/workspaces/DataForge/src/dataforge/cli.py", line 115, in main
+    records = read_csv(args.file)
+  File "/workspaces/DataForge/src/dataforge/ingestion.py", line 10, in read_csv
+    raise FileNotFoundError(f"File not found: {file_path}")
+FileNotFoundError: File not found: data/sample_weather.csv
+2026-12-03 01:21:38,142 | INFO | dataforge | Executing command: import
+2026-12-03 01:21:38,168 | INFO | dataforge | Imported dataset 1 with 20 records
+2026-12-03 01:21:43,934 | INFO | dataforge | Executing command: list
+2026-12-03 01:21:43,934 | INFO | dataforge | Listed 1 datasets
+2026-12-03 01:21:51,354 | INFO | dataforge | Executing command: show
+2026-12-03 01:21:51,356 | INFO | dataforge | Displayed dataset 1
+2026-12-03 01:22:01,032 | INFO | dataforge | Executing command: analyze
+2026-12-03 01:22:01,033 | INFO | dataforge | Analyzed dataset 1
+2026-12-03 01:22:17,329 | INFO | dataforge | Executing command: report
+2026-12-03 01:22:17,330 | INFO | dataforge | Generated report for dataset 1
+2026-12-03 01:22:29,402 | INFO | dataforge | Executing command: html-report
+2026-12-03 01:22:29,403 | INFO | dataforge | Generated html-report for dataset 1
+2026-12-03 01:23:51,020 | INFO | dataforge | Executing command: analyze
+2026-12-03 01:23:51,021 | INFO | dataforge | Analyzed dataset 1
+2026-12-03 01:24:41,970 | INFO | dataforge | Executing command: show
+2026-12-03 01:24:41,971 | INFO | dataforge | Displayed dataset 1
+2026-12-03 01:43:07,715 | INFO | dataforge | Executing command: analyze
+2026-12-03 01:43:07,717 | INFO | dataforge | Analyzed dataset 1

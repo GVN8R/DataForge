@@ -409,3 +409,144 @@ def test_analyze_returns_empty_report_for_empty_dataset():
         "outliers": None,
         "correlation": None
     }
+
+
+
+def test_grouped_statistics_accepts_numeric_strings():
+    records = [
+        {"region": "North", "temperature": "4.5"},
+        {"region": "North", "temperature": "5.5"},
+        {"region": "South", "temperature": "8.0"}
+    ]
+
+    result = calculate_grouped_statistics(
+        records, "region", "temperature"
+    )
+
+    assert result[0] == {
+        "group": "North",
+        "count": 2,
+        "average": 5.0
+    }
+
+
+def test_grouped_statistics_ignores_invalid_numeric_strings():
+    records = [
+        {"region": "North", "temperature": "4.5"},
+        {"region": "North", "temperature": "invalid"}
+    ]
+
+    result = calculate_grouped_statistics(
+        records, "region", "temperature"
+    )
+
+    assert result[0]["count"] == 1
+    assert result[0]["average"] == 4.5
+
+
+
+def test_time_trend_accepts_numeric_strings():
+    records = [
+        {"date": "2026-01-01", "temperature": "4.0"},
+        {"date": "2026-01-01", "temperature": "6.0"},
+        {"date": "2026-01-02", "temperature": "8.0"}
+    ]
+
+    result = calculate_time_trend(
+        records, "date", "temperature"
+    )
+
+    assert result == [
+        {
+            "date": "2026-01-01",
+            "count": 2,
+            "average": 5.0
+        },
+        {
+            "date": "2026-01-02",
+            "count": 1,
+            "average": 8.0
+        }
+    ]
+
+
+def test_time_trend_ignores_invalid_numeric_strings():
+    records = [
+        {"date": "2026-01-01", "temperature": "4.0"},
+        {"date": "2026-01-01", "temperature": "invalid"}
+    ]
+
+    result = calculate_time_trend(
+        records, "date", "temperature"
+    )
+
+    assert result == [
+        {
+            "date": "2026-01-01",
+            "count": 1,
+            "average": 4.0
+        }
+    ]
+
+
+
+def test_detect_outliers_accepts_numeric_strings():
+    records = [
+        {"temperature": "10"},
+        {"temperature": "11"},
+        {"temperature": "12"},
+        {"temperature": "13"},
+        {"temperature": "14"},
+        {"temperature": "100"}
+    ]
+
+    result = detect_outliers(records, "temperature")
+
+    assert result == [{"temperature": "100"}]
+
+
+def test_detect_outliers_ignores_invalid_and_non_finite_values():
+    records = [
+        {"temperature": "10"},
+        {"temperature": "11"},
+        {"temperature": "12"},
+        {"temperature": "13"},
+        {"temperature": "invalid"},
+        {"temperature": "nan"},
+        {"temperature": "inf"}
+    ]
+
+    result = detect_outliers(records, "temperature")
+
+    assert result == []
+
+
+
+def test_correlation_accepts_numeric_strings():
+    records = [
+        {"temperature": "10", "precipitation": "2"},
+        {"temperature": "20", "precipitation": "4"},
+        {"temperature": "30", "precipitation": "6"}
+    ]
+
+    result = calculate_correlation(
+        records, "temperature", "precipitation"
+    )
+
+    assert result == pytest.approx(1.0)
+
+
+def test_correlation_ignores_invalid_and_non_finite_strings():
+    records = [
+        {"temperature": "10", "precipitation": "2"},
+        {"temperature": "20", "precipitation": "4"},
+        {"temperature": "30", "precipitation": "6"},
+        {"temperature": "invalid", "precipitation": "8"},
+        {"temperature": "40", "precipitation": "inf"}
+    ]
+
+    result = calculate_correlation(
+        records, "temperature", "precipitation"
+    )
+
+    assert result == pytest.approx(1.0)
