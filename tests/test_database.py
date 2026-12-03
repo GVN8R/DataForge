@@ -1,4 +1,4 @@
-from src.dataforge.database import (
+from dataforge.database import (
     connect_database,
     initialize_database,
     save_dataset,

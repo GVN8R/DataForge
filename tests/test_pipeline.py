@@ -1,4 +1,4 @@
-from src.dataforge.pipeline import run_pipeline
+from dataforge.pipeline import run_pipeline
 import pytest
 import csv
 

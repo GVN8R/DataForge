@@ -1,4 +1,4 @@
-from src.dataforge.visualization import (
+from dataforge.visualization import (
     generate_trend_chart,
     generate_grouped_chart,
 )

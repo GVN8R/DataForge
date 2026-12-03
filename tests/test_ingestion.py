@@ -1,5 +1,5 @@
 import pytest 
-from src.dataforge.ingestion import read_csv
+from dataforge.ingestion import read_csv
 
 
 def test_read_valid_csv(tmp_path):

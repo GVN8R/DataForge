@@ -1,6 +1,6 @@
 import csv
 import pytest
-from src.dataforge.export import write_csv
+from dataforge.export import write_csv
 
 
 def test_write_csv_creates_valid_file(tmp_path):

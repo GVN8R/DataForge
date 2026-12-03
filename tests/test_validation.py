@@ -1,4 +1,4 @@
-from src.dataforge.validation import (
+from dataforge.validation import (
     find_missing_values,
     find_duplicates,
     validate_records,

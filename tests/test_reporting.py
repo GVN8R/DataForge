@@ -1,4 +1,4 @@
-from src.dataforge.reporting import (
+from dataforge.reporting import (
     generate_html_report,
     generate_markdown_report,
     save_markdown_report,

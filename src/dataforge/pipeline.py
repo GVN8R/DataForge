@@ -1,6 +1,6 @@
-from src.dataforge.transformation import process_records
-from src.dataforge.ingestion import read_csv
-from src.dataforge.export import write_csv
+from dataforge.transformation import process_records
+from dataforge.ingestion import read_csv
+from dataforge.export import write_csv
 from pathlib import Path
 
 

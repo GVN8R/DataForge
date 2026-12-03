@@ -1,4 +1,4 @@
-from src.dataforge.analytics import (
+from dataforge.analytics import (
     calculate_grouped_statistics,
     calculate_time_trend,
     detect_outliers,

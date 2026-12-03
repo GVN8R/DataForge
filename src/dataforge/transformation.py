@@ -1,4 +1,4 @@
-from src.dataforge.validation import generate_full_quality_report
+from dataforge.validation import generate_full_quality_report
 from datetime import datetime
 import math
 

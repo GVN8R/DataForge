@@ -1,5 +1,5 @@
 import pytest
-from src.dataforge.transformation import (
+from dataforge.transformation import (
     normalize_column_names,
     normalize_text_values,
     normalize_missing_values,
