@@ -241,7 +241,7 @@ def get_numeric_summary(db_path, dataset_id, column):
     connection = connect_database(db_path)
 
     try:
-        json_path = f"$.{column}"
+        json_path = f"$.{json.dumps(column)}"
 
         result = connection.execute(
             """
@@ -308,6 +308,17 @@ def get_value_counts(db_path, dataset_id, column):
         connection.close()
 
 
+def is_numeric_value(value):
+    """Return True if a value represents a finite number."""
+
+    import math
+
+    try:
+        return math.isfinite(float(value))
+    except (TypeError, ValueError):
+        return False
+
+
 def summarize_dataset(db_path, dataset_id):
     """Generate a summary of every column in a dataset."""
 
@@ -336,7 +347,8 @@ def summarize_dataset(db_path, dataset_id):
         }
 
         if values and all(
-            isinstance(value, (int, float)) and not isinstance(value, bool)
+            not isinstance(value, bool)
+            and is_numeric_value(value)
             for value in values
         ):
             column_summary["type"] = "numeric"

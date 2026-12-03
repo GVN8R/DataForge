@@ -1,13 +1,13 @@
-from src.dataforge.ingestion import read_csv
-from src.dataforge.rules import WEATHER_RULES
-from src.dataforge.validation import (
+from dataforge.ingestion import read_csv
+from dataforge.rules import WEATHER_RULES
+from dataforge.validation import (
     generate_full_quality_report,
     format_quality_report
 )
 
 
 def main():
-    records = read_csv("data/raw/sample.csv")
+    records = read_csv("data/sample_weather.csv")
 
     report = generate_full_quality_report(records, WEATHER_RULES)
 

@@ -1,3 +1,6 @@
+import math
+
+
 def find_missing_values(records):
     issues = []
 
@@ -61,17 +64,24 @@ def find_invalid_numbers(records, columns):
 
             if value is None or value.strip() == "":
                 continue
-            
+
             try:
-                float(value)
+                numeric_value = float(value)
+
+                if not math.isfinite(numeric_value):
+                    issues.append({
+                        "row": row_number,
+                        "column": column,
+                        "value": value
+                    })
+
             except ValueError:
                 issues.append({
                     "row": row_number,
                     "column": column,
-                    "value": value,
-                    "issue": "Invalid numeric value"
+                    "value": value
                 })
-    
+
     return issues
 
 
@@ -169,11 +179,12 @@ def generate_full_quality_report(records, rules):
     }
 
 
+
 def format_quality_report(report):
     lines = [
         "DATAFORGE QUALITY REPORT",
         "=" * 30,
-        f"Total records: {report["total_records"]}",
+        f"Total records: {report['total_records']}",
         "",
         "ISSUES BY CATEGORY",
         "-" * 30
@@ -182,11 +193,11 @@ def format_quality_report(report):
     for category, count in report["issue_counts"].items():
         readable_name = category.replace("_", " ").title()
         lines.append(f"{readable_name}: {count}")
-    
+
     lines.extend([
         "",
-        f"Total issues: {report["total_issues"]}",
-        f"Status: {"PASSED" if report["passed"] else "ISSUES FOUND"}"
+        f"Total issues: {report['total_issues']}",
+        f"Status: {'PASSED' if report['passed'] else 'ISSUES FOUND'}"
     ])
 
     return "\n".join(lines)

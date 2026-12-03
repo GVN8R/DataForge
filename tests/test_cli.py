@@ -233,8 +233,8 @@ def test_html_report_command(
         lambda records, **kwargs: {"record_count": 1}
     )
     monkeypatch.setattr(
-        cli, "generate_html_report",
-        lambda analysis: "<html>Test</html>"
+        cli, "generate_html_report_with_charts",
+        lambda analysis, **kwargs: "<html>Test</html>"
     )
 
     saved = {}

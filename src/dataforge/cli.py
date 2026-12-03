@@ -12,7 +12,7 @@ from dataforge.database import (
 from dataforge.ingestion import read_csv
 from dataforge.logging_config import configure_logging
 from dataforge.reporting import (
-    generate_html_report,
+    generate_html_report_with_charts,
     generate_markdown_report,
     save_html_report,
     save_markdown_report,
@@ -221,10 +221,15 @@ def main():
                 )
                 save_markdown_report(content, output)
             else:
-                content = generate_html_report(analysis)
                 output = args.output or (
                     f"reports/dataset_{args.dataset_id}.html"
                 )
+
+                content = generate_html_report_with_charts(
+                    analysis,
+                    html_output_path=output
+                )
+
                 save_html_report(content, output)
 
             print(f"Report saved to {output}")

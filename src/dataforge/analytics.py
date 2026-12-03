@@ -1,5 +1,5 @@
+from datetime import datetime
 import math
-
 
 
 def calculate_grouped_statistics(records, group_column, numeric_column):
@@ -93,8 +93,21 @@ def calculate_time_trend(records, date_column, numeric_column):
             "average": sum(values) / len(values),
         })
 
-    return sorted(results, key=lambda result: str(result["date"]))
+    def parse_date(date_value):
+        """Parse supported date formats for chronological sorting."""
 
+        date_text = str(date_value).strip()
+
+        for date_format in ("%Y-%m-%d", "%m/%d/%Y"):
+            try:
+                return datetime.strptime(date_text, date_format)
+            except ValueError:
+                continue
+
+        raise ValueError(f"Unsupported date format: {date_text}")
+
+
+    return sorted(results, key=lambda result: parse_date(result["date"]))
 
 
 def detect_outliers(records, numeric_column):

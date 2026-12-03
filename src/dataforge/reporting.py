@@ -4,6 +4,7 @@ from dataforge.visualization import (
 )
 from pathlib import Path
 import html
+import os
 
 
 def generate_markdown_report(analysis_report, title="DataForge Analysis Report"):
@@ -207,12 +208,19 @@ def generate_html_report_with_charts(
     analysis_report,
     trend_chart_path=None,
     grouped_chart_path=None,
-    title="DataForge Analysis Report"
+    title="DataForge Analysis Report",
+    html_output_path=None
 ):
     """Generate an HTML report with automatically generated charts."""
 
     html_content = generate_html_report(analysis_report, title)
     chart_sections = []
+
+    report_directory = (
+        Path(html_output_path).parent
+        if html_output_path is not None
+        else Path.cwd()
+    )
 
     # Automatically generate a trend chart when trend data exists.
     trend_data = analysis_report.get("time_trend")
@@ -223,9 +231,16 @@ def generate_html_report_with_charts(
 
         generate_trend_chart(trend_data, trend_chart_path)
 
+        relative_path = Path(
+            os.path.relpath(
+                Path(trend_chart_path).resolve(),
+                report_directory.resolve()
+            )
+        ).as_posix()
+
         chart_sections.append(
             '<section><h2>Trend Chart</h2>'
-            f'<img src="{html.escape(str(trend_chart_path))}" '
+            f'<img src="{html.escape(relative_path)}" '
             'alt="Trend chart" style="max-width:100%;"></section>'
         )
 
@@ -238,9 +253,16 @@ def generate_html_report_with_charts(
 
         generate_grouped_chart(grouped_data, grouped_chart_path)
 
+        relative_path = Path(
+            os.path.relpath(
+                Path(grouped_chart_path).resolve(),
+                report_directory.resolve()
+            )
+        ).as_posix()
+
         chart_sections.append(
             '<section><h2>Grouped Statistics Chart</h2>'
-            f'<img src="{html.escape(str(grouped_chart_path))}" '
+            f'<img src="{html.escape(relative_path)}" '
             'alt="Grouped statistics chart" style="max-width:100%;"></section>'
         )
 
