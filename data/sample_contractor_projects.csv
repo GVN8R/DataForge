@@ -1,0 +1,9 @@
+project_id,project_name,status,estimated_budget,actual_expenses,labor_hours,material_cost,start_date
+101,Oak Street Renovation,Completed,25000,23800,320,8500,2026-10-01
+102,River Road Extension,In Progress,45000,31200,510,14000,2026-10-12
+103,Westside Garage,Completed,18000,19400,210,7200,2026-10-18
+104,Maple Office Build,In Progress,65000,42000,680,19500,2026-11-01
+105,Northside Roofing,Planning,12000,0,0,0,2026-11-15
+106,Central Warehouse,Completed,85000,79800,920,31000,2026-11-20
+107,Elm Street Repair,In Progress,9500,6200,95,2100,2026-12-01
+108,Park Avenue Remodel,Planning,32000,0,0,0,2026-12-05
