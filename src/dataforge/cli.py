@@ -3,6 +3,11 @@ import argparse
 import logging
 
 from dataforge.analytics import analyze_dataset
+from dataforge.contractor import (
+    analyze_contractor_projects,
+    generate_contractor_html_report,
+    generate_contractor_markdown_report,
+)
 from dataforge.database import (
     get_dataset,
     get_dataset_records,
@@ -96,6 +101,22 @@ def create_parser():
         report_parser.add_argument("--numeric-column")
         report_parser.add_argument("--date-column")
         report_parser.add_argument("--correlation-column")
+
+    contractor_parser = subparsers.add_parser(
+        "contractor-report",
+        help="Generate a contractor project operations report"
+    )
+    contractor_parser.add_argument("dataset_id", type=int)
+    contractor_parser.add_argument(
+        "--database",
+        default="dataforge.db"
+    )
+    contractor_parser.add_argument("--output", default=None)
+    contractor_parser.add_argument(
+        "--format",
+        choices=("html", "markdown"),
+        default="html"
+    )
 
     return parser
 
@@ -236,6 +257,36 @@ def main():
             logger.info(
                 "Generated %s for dataset %s",
                 args.command,
+                args.dataset_id
+            )
+
+        elif args.command == "contractor-report":
+            records = get_dataset_records(
+                args.database,
+                args.dataset_id
+            )
+            if not records:
+                raise ValueError(
+                    f"Dataset {args.dataset_id} is empty or not found."
+                )
+
+            analysis = analyze_contractor_projects(records)
+            if args.format == "markdown":
+                content = generate_contractor_markdown_report(analysis)
+                output = args.output or (
+                    f"reports/contractor_{args.dataset_id}.md"
+                )
+                save_markdown_report(content, output)
+            else:
+                content = generate_contractor_html_report(analysis)
+                output = args.output or (
+                    f"reports/contractor_{args.dataset_id}.html"
+                )
+                save_html_report(content, output)
+
+            print(f"Contractor report saved to {output}")
+            logger.info(
+                "Generated contractor report for dataset %s",
                 args.dataset_id
             )
 
