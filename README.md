@@ -13,6 +13,7 @@ It supports data ingestion, quality validation, transformation, SQLite storage, 
 - **Analytics:** Calculate grouped statistics, time trends, outliers, and correlations.
 - **Visualization:** Generate trend and grouped-data charts.
 - **Reporting:** Generate Markdown and HTML analysis reports.
+- **Contractor reporting:** Summarize project budgets, actual expenses, budget variances, labor hours, material costs, and project statuses in standalone HTML or Markdown reports.
 - **Command-line interface:** Manage datasets and execute analysis through terminal commands.
 - **Logging:** Record application activity and command failures.
 - **Configuration:** Load and save customizable JSON settings.
@@ -105,6 +106,32 @@ dataforge html-report 1 --group-column region --numeric-column temperature --dat
 ```
 
 Use `dataforge --help` to explore available commands.
+
+## Contractor Operations Reports
+
+The repository includes a synthetic contractor dataset for demonstrating project cost reporting. Import it:
+
+```bash
+dataforge import data/sample_contractor_projects.csv
+```
+
+Generate a standalone HTML report (the default):
+
+```bash
+dataforge contractor-report 2
+```
+
+Generate a Markdown report instead:
+
+```bash
+dataforge contractor-report 2 --format markdown
+```
+
+Replace `2` with the dataset ID printed by the import command. You can also choose an output path with `--output`.
+
+The contractor report requires these columns: `project_name`, `status`, `estimated_budget`, `actual_expenses`, `labor_hours`, and `material_cost`. It validates numeric values and reports estimated budgets, actual expenses, budget variance, labor hours, material costs, and project status counts.
+
+Budget variance is calculated as actual expenses minus estimated budget. A positive value means spending is above the estimate. This report does not calculate profit; profit requires revenue and complete cost information.
 
 ## Configuration
 

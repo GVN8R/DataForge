@@ -66,6 +66,60 @@ def test_parser_html_report():
     assert args.command == "html-report"
 
 
+def test_parser_contractor_report():
+    args = cli.create_parser().parse_args([
+        "contractor-report", "3", "--format", "markdown"
+    ])
+    assert args.command == "contractor-report"
+    assert args.dataset_id == 3
+    assert args.format == "markdown"
+
+
+def test_contractor_report_command(
+    monkeypatch,
+    capsys,
+    mock_logger
+):
+    monkeypatch.setattr(
+        "sys.argv",
+        ["dataforge", "contractor-report", "3"]
+    )
+    monkeypatch.setattr(
+        cli, "get_dataset_records",
+        lambda database, dataset_id: [{
+            "project_name": "Test Project",
+            "status": "Completed",
+            "estimated_budget": 100,
+            "actual_expenses": 90,
+            "labor_hours": 5,
+            "material_cost": 30,
+        }]
+    )
+    monkeypatch.setattr(
+        cli, "analyze_contractor_projects",
+        lambda records: {"project_count": 1}
+    )
+    monkeypatch.setattr(
+        cli, "generate_contractor_html_report",
+        lambda analysis: "<html>Contractor report</html>"
+    )
+
+    saved = {}
+    monkeypatch.setattr(
+        cli, "save_html_report",
+        lambda content, output: saved.update({
+            "content": content,
+            "output": output
+        })
+    )
+
+    cli.main()
+
+    assert saved["content"] == "<html>Contractor report</html>"
+    assert saved["output"] == "reports/contractor_3.html"
+    assert "Contractor report saved" in capsys.readouterr().out
+
+
 def test_version_command(
     monkeypatch,
     capsys,
